@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", Arial, Helvetica, sans-serif;
+  --font-heading: "Manrope Variable", Arial, Helvetica, sans-serif;
+
+  --color-background: #f7f8fa;
+  --color-section: #eceff1;
+  --color-card-border: #d9dee3;
+  --color-divider: #b8bfc6;
+  --color-icon: #8c949d;
+  --color-secondary: #626a73;
+  --color-text: #454b52;
+  --color-heading: #333333;
+  --color-primary: #66abeb;
+  --color-accent: #c5e0f8;
+}
+
+:root {
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-family: var(--font-heading);
+    font-weight: 600;
+  }
+
+  h1 {
+    font-weight: 700;
+  }
+
+  button,
+  [role="button"] {
+    font-weight: 600;
+  }
+
+  nav {
+    font-weight: 500;
+  }
+}
+
+.price,
+.product-price {
+  font-family: var(--font-sans);
+  font-weight: 700;
+}
