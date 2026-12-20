@@ -1,14 +1,14 @@
 import type { Link, IconLink } from "@/types/link";
 import { Heart, ShoppingCart } from "lucide-react";
 
-export const navigation: Link[] = [
+export const links: Link[] = [
   { src: "/", alt: "Главная" },
   { src: "/catalog", alt: "Каталог" },
   { src: "/services", alt: "Услуги" },
   { src: "/contacts", alt: "Контакты" },
 ];
 
-export const header: IconLink[] = [
+export const iconLinks: IconLink[] = [
   { src: "/favorites", alt: "Избранное", icon: Heart },
   { src: "/cart", alt: "Корзина", icon: ShoppingCart },
 ];
@@ -22,3 +22,5 @@ export const logo: Link = {
   src: "/ILMATE-color.svg",
   alt: "ILMATE",
 };
+
+export const slogan: String = "Климат с точностью до градуса";

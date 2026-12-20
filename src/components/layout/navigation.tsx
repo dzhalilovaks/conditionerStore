@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navigation, phone } from "@/data/layout/header";
+import { navigation, phone } from "@/data/layout";
 
 type NavListProps = {
   orientation: "horizontal" | "vertical";

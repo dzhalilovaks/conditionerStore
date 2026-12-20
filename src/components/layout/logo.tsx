@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { logo } from "@/data/layout/header";
+import { logo } from "@/data/layout";
 
 export default function Logo() {
   return (

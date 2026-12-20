@@ -1,9 +1,9 @@
-import type { CatalogCategory } from "@/types/catalog";
+import type { Category } from "@/types/catalog";
 
 const catalogUrl = "https://haierproff.ru/catalog/search/cond";
 const imageUrl = "/catalog";
 
-export const catalogCategories: CatalogCategory[] = [
+export const categories: Category[] = [
   {
     title: "Настенные сплит-системы",
     href: `${catalogUrl}/nastennye-split-sistemy`,
