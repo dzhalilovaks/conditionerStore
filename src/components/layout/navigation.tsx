@@ -12,7 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navigation, phone } from "@/data/layout";
+import { links, phone } from "@/data/layout";
 
 type NavListProps = {
   orientation: "horizontal" | "vertical";
@@ -27,7 +27,7 @@ function NavList({ orientation, onNavigate }: NavListProps) {
 
   return (
     <ul className={vertical ? "flex flex-col gap-1" : "flex items-center gap-1"}>
-      {navigation.map(({ src, alt }) => {
+      {links.map(({ src, alt }) => {
         const isCatalog = src === CATALOG_HREF;
         return (
           <li key={src}>

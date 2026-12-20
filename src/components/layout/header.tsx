@@ -3,7 +3,7 @@ import { Phone } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import Logo from "@/components/layout/logo";
 import Navigation from "@/components/layout/navigation";
-import { header, phone } from "@/data/layout";
+import { iconLinks, phone } from "@/data/layout";
 
 export default function Header() {
   return (
@@ -21,7 +21,7 @@ export default function Header() {
             {phone.alt}
           </a>
 
-          {header.map(({ src, alt, icon: Icon }) => (
+          {iconLinks.map(({ src, alt, icon: Icon }) => (
             <Link
               key={src}
               href={src}
