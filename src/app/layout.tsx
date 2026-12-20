@@ -1,5 +1,5 @@
 import "./globals.css";
-import SiteNavigation from "@/components/site-navigation";
+import Header from "@/components/layout/header";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="ru" className="h-full">
       <body className="min-h-full">
-        <SiteNavigation />
+        <Header />
         <main className="page-content">{children}</main>
       </body>
     </html>
