@@ -1,5 +1,5 @@
 import type { Link, IconLink } from "@/types/link";
-import { Heart, ShoppingCart } from "lucide-react";
+import { Heart, ShoppingCart, UserRound } from "lucide-react";
 
 export const links: Link[] = [
   { src: "/", alt: "Главная" },
@@ -11,6 +11,7 @@ export const links: Link[] = [
 export const iconLinks: IconLink[] = [
   { src: "/favorites", alt: "Избранное", icon: Heart },
   { src: "/cart", alt: "Корзина", icon: ShoppingCart },
+  { src: "/account", alt: "Аккаунт", icon: UserRound },
 ];
 
 export const phone: Link = {

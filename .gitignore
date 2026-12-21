@@ -38,4 +38,6 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+/src/generated/prisma/
+!.env.example
 next-env.d.ts

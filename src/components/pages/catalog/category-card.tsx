@@ -4,21 +4,21 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ImageOff } from "lucide-react";
 import { Card, CardHeader } from "@/components/ui/card";
-import type { CatalogCategory } from "@/types/catalog";
+import type { Category } from "@/types/catalog";
 
-export default function CategoryCard({ category }: { category: CatalogCategory }) {
+export default function CategoryCard({ category }: { category: Category }) {
   const [imageFailed, setImageFailed] = useState(false);
 
   return (
     <Link
-      href={category.href}
+      href={`/catalog/category/${category.slug}`}
       className="group block h-full rounded-xl focus-visible:outline-2"
     >
       <Card
         className={
           "h-full gap-0 overflow-hidden border border-card-border bg-card py-0 shadow-none ring-0 " +
           "transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none " +
-          "group-hover:border-blue-500 group-hover:shadow-md group-hover:shadow-accent-foreground/10 " +
+          "group-hover:border-blue-500 group-hover:shadow-md group-hover:shadow-heading/10 " +
           "group-focus-visible:border-blue-500"
         }
       >
@@ -46,17 +46,17 @@ export default function CategoryCard({ category }: { category: CatalogCategory }
           )}
         </div>
 
-        <CardHeader className="flex min-h-14 items-center justify-between gap-2 border-t border-card-border px-3 py-2 sm:min-h-[68px] sm:gap-3 sm:px-4 sm:py-4">
+        <CardHeader className="flex min-h-14 items-center justify-between gap-2 rounded-t-none border-t border-card-border px-3 py-2 sm:min-h-[68px] sm:gap-3 sm:px-4 sm:py-4">
           <h2 className="min-w-0 line-clamp-2 text-sm leading-snug font-semibold text-heading sm:text-base lg:text-[17px]">
             {category.title}
           </h2>
           <span
             aria-hidden="true"
             className={
-              "flex size-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-accent-foreground " +
+              "flex size-7 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-heading " +
               "transition-colors duration-200 motion-reduce:transition-none sm:size-9 " +
-              "group-hover:bg-blue-400 group-hover:text-primary-foreground " +
-              "group-focus-visible:bg-blue-400 group-focus-visible:text-primary-foreground"
+              "group-hover:bg-brand-highlight group-hover:text-primary " +
+              "group-focus-visible:bg-brand-highlight group-focus-visible:text-primary"
             }
           >
             <ArrowRight

@@ -1,5 +1,9 @@
 export type Category = {
   title: string;
-  href: string;
+  slug: string;
   image: string;
+};
+
+export type CatalogCategoryPageProps = {
+  params: Promise<{ slug: string }>;
 };

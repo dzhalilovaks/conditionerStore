@@ -1,0 +1,113 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String?  @unique
+  phone        String   @unique
+  name         String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  sessions     UserSession[]
+}
+
+model PhoneChallenge {
+  phone     String   @id
+  codeHash  String
+  attempts  Int      @default(0)
+  sentAt    DateTime @default(now())
+  expiresAt DateTime
+}
+
+model UserSession {
+  tokenHash String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+
+  @@index([userId])
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  name     String    @unique
+  products Product[]
+
+  @@map("brands")
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String             @id @default(cuid())
+  slug        String             @unique
+  name        String
+  description String?
+  advantages  String[]           @default([])
+  price       Decimal?           @db.Decimal(14, 2)
+  source      String
+  externalId  String?            @map("external_id")
+  sourceUrl   String?            @map("source_url")
+  isActive    Boolean            @default(true) @map("is_active")
+  brandId     String             @map("brand_id")
+  brand       Brand              @relation(fields: [brandId], references: [id])
+  categoryId  String             @map("category_id")
+  category    Category           @relation(fields: [categoryId], references: [id])
+  attributes  ProductAttribute[]
+  images      ProductImage[]
+  documents   ProductDocument[]
+
+  @@unique([source, externalId])
+  @@index([brandId])
+  @@index([categoryId])
+  @@map("products")
+}
+
+model ProductAttribute {
+  id        String  @id @default(cuid())
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  name      String
+  value     String
+  unit      String?
+  position  Int     @default(0)
+
+  @@index([productId, position])
+  @@map("product_attributes")
+}
+
+model ProductImage {
+  id        String  @id @default(cuid())
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  position  Int     @default(0)
+
+  @@index([productId, position])
+  @@map("product_images")
+}
+
+model ProductDocument {
+  id        String  @id @default(cuid())
+  productId String  @map("product_id")
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  title     String?
+  url       String
+  position  Int     @default(0)
+
+  @@index([productId, position])
+  @@map("product_documents")
+}

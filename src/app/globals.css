@@ -7,44 +7,45 @@
   --font-sans: "Inter Variable", Arial, Helvetica, sans-serif;
   --font-heading: "Manrope Variable", Arial, Helvetica, sans-serif;
 
-  --color-blue-0: #ffffff;
-  --color-blue-50: #ecf5fd;
-  --color-blue-100: #d9eafa;
-  --color-blue-200: #c5e0f8;
-  --color-blue-300: #b2d5f5;
-  --color-blue-400: #9fcbf3;
-  --color-blue-500: #8cc0f0;
-  --color-blue-600: #79b6ee;
-  --color-blue-700: #66abeb;
-  --color-blue-800: #52a1e9;
-  --color-blue-900: #3f96e6;
-  --color-blue-950: #2c8ce4;
+  --color-brand: #298ce2;
+  --color-brand-light: #eaf4fd;
+  --color-brand-highlight: #c5e0f8;
+  --color-dark: #242b33;
 
-  --color-background: #f7f8fa;
-  --color-section: #eceff1;
-  --color-card-border: #d9dee3;
-  --color-divider: #b8bfc6;
-  --color-icon: #8c949d;
-  --color-secondary: #626a73;
-  --color-text: #454b52;
+  --color-background: #f5f7f9;
+  --color-section: #e9edf1;
+  --color-card-border: var(--color-border);
+  --color-divider: var(--color-border);
+  --color-icon: var(--color-muted-foreground);
+  --color-secondary: #414b55;
+  --color-text: var(--color-foreground);
   --color-heading: #333333;
-  --color-primary: #66abeb;
-  --color-catalog: var(--color-blue-400);
-  --color-accent: #c5e0f8;
-  --color-foreground: #454b52;
+  --color-primary: #1269b0;
+  --color-primary-foreground: #ffffff;
+  --color-catalog: var(--color-brand-light);
+  --color-accent: var(--color-brand-highlight);
+  --color-accent-foreground: var(--color-heading);
+  --color-foreground: var(--color-secondary);
   --color-card: #ffffff;
-  --color-card-foreground: #333333;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #333333;
-  --color-primary-foreground: #102c44;
-  --color-secondary-foreground: #ffffff;
-  --color-accent-foreground: #173c59;
-  --color-muted: #eceff1;
-  --color-muted-foreground: #626a73;
-  --color-border: #d9dee3;
-  --color-input: #b8bfc6;
-  --color-ring: #298ce2;
+  --color-card-foreground: var(--color-heading);
+  --color-popover: var(--color-card);
+  --color-popover-foreground: var(--color-heading);
+  --color-secondary-foreground: var(--color-card);
+  --color-muted: var(--color-section);
+  --color-muted-foreground: #626d78;
+  --color-border: #d1d8df;
+  --color-input: var(--color-muted-foreground);
+  --color-ring: var(--color-primary);
   --color-destructive: #b42318;
+
+  /* Existing utility classes used by navigation, cards and the footer. */
+  --color-blue-0: var(--color-card);
+  --color-blue-50: var(--color-brand-light);
+  --color-blue-200: var(--color-brand-highlight);
+  --color-blue-300: var(--color-brand-highlight);
+  --color-blue-400: var(--color-brand-light);
+  --color-blue-500: var(--color-brand-highlight);
+  --color-blue-800: var(--color-primary);
 
   --radius: 0.625rem;
 }
@@ -102,7 +103,13 @@
   }
 
   ::selection {
+    color: var(--color-heading);
+    background: var(--color-brand-highlight);
+  }
+}
+
+@layer utilities {
+  .bg-primary.text-heading {
     color: var(--color-primary-foreground);
-    background: var(--color-blue-200);
   }
 }

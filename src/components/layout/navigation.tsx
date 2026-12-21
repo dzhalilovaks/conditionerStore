@@ -38,7 +38,7 @@ function NavList({ orientation, onNavigate }: NavListProps) {
                 "flex items-center gap-2 rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 " +
                 size +
                 (isCatalog
-                  ? " bg-catalog font-semibold text-primary-foreground hover:bg-blue-500"
+                  ? " bg-catalog font-semibold text-heading hover:bg-blue-500"
                   : " font-medium text-text hover:bg-section")
               }
             >
