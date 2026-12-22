@@ -39,5 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 /src/generated/prisma/
+/src/data/catalog/generated/
 !.env.example
 next-env.d.ts
