@@ -1,9 +1,16 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { Container } from "@/components/layout/container";
 import { logo, slogan, phone, links } from "@/data/layout";
 
-export function SiteFooter() {
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("days");
+  return new Date().getFullYear();
+}
 
+export async function SiteFooter() {
+  const year = await getCurrentYear();
   return (
     <footer className="mt-16 border-t border-secondary bg-dark text-card">
       <Container className="grid gap-8 py-10 md:grid-cols-3">
@@ -38,7 +45,7 @@ export function SiteFooter() {
       </Container>
 
       <div className="border-t border-secondary py-4 text-center text-xs text-brand-highlight">
-        © {new Date().getFullYear()} {logo.alt}
+        © {year} {logo.alt}
       </div>
     </footer>
   );

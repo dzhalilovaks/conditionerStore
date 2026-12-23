@@ -16,25 +16,26 @@ export default function ProductCard({ product, href }: ProductCardProps) {
   const showImage = Boolean(image && image !== failedImage);
 
   const content = (
-    <Card className="h-full gap-0 overflow-hidden border border-card-border bg-card py-0 shadow-none ring-0 transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none group-hover:border-blue-500 group-hover:shadow-md group-hover:shadow-heading/10 group-focus-visible:border-blue-500">
-      <div className="relative grid aspect-[4/3] place-items-center bg-white p-5">
+    <Card className="h-full gap-0 overflow-hidden border border-card-border bg-card py-0 shadow-none ring-0 transition-[border-color,box-shadow] duration-200 motion-reduce:transition-none hover:border-blue-500 hover:shadow-md hover:shadow-heading/10 group-focus-visible:border-blue-500">
+      <div className="relative grid aspect-[4/3] shrink-0 place-items-center overflow-hidden bg-white">
         {showImage ? (
           // Images come from the Haier feed and have unconfigured remote hosts.
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={image}
-            alt={product.name}
+            alt={product.displayName}
             loading="lazy"
             onError={() => setFailedImage(image)}
-            className="size-full object-contain transition-transform duration-300 ease-out motion-reduce:transition-none group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:group-hover:transform-none motion-reduce:group-focus-visible:transform-none"
+            className="absolute inset-0 size-full object-contain p-5 transition-transform duration-300 ease-out motion-reduce:transition-none group-hover/card:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:scale-none"
           />
         ) : (
           <ImageOff aria-hidden="true" className="size-12 text-muted-foreground" />
         )}
       </div>
-      <CardHeader className="border-t border-card-border pt-4">
-        <CardTitle className="line-clamp-2 min-h-[3rem] text-base font-semibold text-heading">
-          {product.name}
+      <hr className="m-0 w-full border-0 border-t border-card-border" />
+      <CardHeader className="rounded-none pt-4">
+        <CardTitle className="min-h-[3rem] break-words text-base font-semibold text-heading">
+          {product.displayName}
         </CardTitle>
         {product.articles[0] && (
           <p className="text-xs text-muted-foreground">Артикул: {product.articles[0]}</p>

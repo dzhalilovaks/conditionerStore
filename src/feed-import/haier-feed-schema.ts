@@ -1,5 +1,6 @@
 import { z } from "zod";
 import type { CatalogProduct } from "@/types/catalog";
+import { getProductDisplayName } from "@/data/catalog/product-display-name";
 
 const requiredText = z.string().trim().min(1);
 const optionalText = z.string().trim().optional().default("");
@@ -41,6 +42,7 @@ export const haierFeedSchema = z.object({
 export const catalogProductsSchema = z.array(z.object({
   slug: requiredText,
   name: requiredText,
+  displayName: requiredText.optional(),
   categorySlug: requiredText,
   sourceCategory: requiredText,
   sourceUrl: z.string().nullable(),
@@ -55,4 +57,7 @@ export const catalogProductsSchema = z.array(z.object({
   })),
   specifications: z.array(z.object({ name: z.string(), options: z.array(optionSchema) })),
   documents: z.array(documentSchema),
-})) satisfies z.ZodType<CatalogProduct[]>;
+}).transform((product) => ({
+  ...product,
+  displayName: getProductDisplayName(product.name, product.sourceCategory, product.categorySlug),
+}))) satisfies z.ZodType<CatalogProduct[]>;

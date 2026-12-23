@@ -6,11 +6,13 @@ export type Category = {
 
 export type CatalogCategoryPageProps = {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<CatalogSearchParams>;
 };
 
 export type CatalogProduct = {
   slug: string;
   name: string;
+  displayName: string;
   categorySlug: string;
   sourceCategory: string;
   sourceUrl: string | null;
@@ -24,6 +26,26 @@ export type CatalogProduct = {
 };
 
 export type ProductCardProps = {
-  product: CatalogProduct;
+  product: Pick<CatalogProduct, "displayName" | "images" | "articles" | "price">;
   href?: string;
+};
+
+export type CategoryProductsProps = {
+  slug: string;
+  searchParams: Promise<CatalogSearchParams>;
+};
+
+export type CatalogSearchParams = Record<string, string | string[] | undefined>;
+
+export type CatalogFilterValues = {
+  minPrice: number | null;
+  maxPrice: number | null;
+  equipment: string[];
+};
+
+export type CatalogFiltersProps = {
+  slug: string;
+  values: CatalogFilterValues;
+  options: { value: string; count: number }[];
+  priceRange: { min: number; max: number } | null;
 };

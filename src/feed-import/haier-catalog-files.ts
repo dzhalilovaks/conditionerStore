@@ -17,20 +17,27 @@ async function readPreviousCatalog() {
   try {
     contents = await readFile(currentFile, "utf8");
   } catch (error) {
-    if (error instanceof Error && "code" in error && error.code === "ENOENT") return [];
+    if (error instanceof Error && "code" in error && error.code === "ENOENT") {
+      return { products: [], needsUpdate: false };
+    }
     throw error;
   }
 
   const { snapshot } = currentSchema.parse(JSON.parse(contents));
   const sections = await Promise.all(categories.map(async ({ slug }) => {
     const section = await readFile(join(snapshotsDirectory, snapshot, `${slug}.json`), "utf8");
-    const products = catalogProductsSchema.parse(JSON.parse(section));
+    const raw: unknown = JSON.parse(section);
+    const products = catalogProductsSchema.parse(raw);
     if (products.some((product) => product.categorySlug !== slug)) {
       throw new Error(`Неверная категория в существующем файле ${slug}.json`);
     }
-    return products;
+    const names = z.array(z.object({ displayName: z.string().optional() })).parse(raw);
+    return { products, needsUpdate: names.some((product, index) => product.displayName !== products[index].displayName) };
   }));
-  return sections.flat();
+  return {
+    products: sections.flatMap((section) => section.products),
+    needsUpdate: sections.some((section) => section.products.length > 0 && section.needsUpdate),
+  };
 }
 
 export async function publishCatalog(merge: (previous: CatalogProduct[]) => CatalogProduct[]) {
@@ -45,9 +52,9 @@ export async function publishCatalog(merge: (previous: CatalogProduct[]) => Cata
   }
 
   try {
-    const previous = await readPreviousCatalog();
+    const { products: previous, needsUpdate } = await readPreviousCatalog();
     const products = catalogProductsSchema.parse(merge(previous));
-    if (JSON.stringify(previous) === JSON.stringify(products)) return { products, published: false };
+    if (!needsUpdate && JSON.stringify(previous) === JSON.stringify(products)) return { products, published: false };
 
     const snapshot = randomUUID();
     const snapshotDirectory = join(snapshotsDirectory, snapshot);

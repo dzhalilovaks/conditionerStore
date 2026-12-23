@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { categories } from "@/data/catalog/categories";
+import { getProductDisplayName } from "@/data/catalog/product-display-name";
 import type { CatalogProduct } from "@/types/catalog";
 import { generatedDirectory, publishCatalog } from "./haier-catalog-files";
 import { haierFeedSchema } from "./haier-feed-schema";
@@ -61,6 +62,7 @@ function decodeFeed(xml: string): Omit<CatalogProduct, "slug">[] {
 
     return {
       name: item.name,
+      displayName: getProductDisplayName(item.name, item.category, categorySlug),
       categorySlug,
       sourceCategory: item.category,
       sourceUrl: item.url || null,
