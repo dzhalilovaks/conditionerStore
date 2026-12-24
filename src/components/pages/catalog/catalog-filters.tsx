@@ -15,11 +15,11 @@ export default function CatalogFilters({ slug, values, options, priceRange }: Ca
           <div className="grid grid-cols-2 gap-3">
             <label className="space-y-1 text-sm">
               <span>От</span>
-              <Input name="minPrice" type="number" min="0" step="any" defaultValue={values.minPrice ?? ""} placeholder={priceRange?.min.toString()} className="motion-reduce:transition-none" />
+              <Input name="minPrice" type="number" min="0" step="any" defaultValue={values.minPrice ?? ""} placeholder={priceRange?.min.toString()} className="border-border bg-card text-heading enabled:hover:border-muted-foreground/50 enabled:hover:bg-background focus-visible:border-muted-foreground/50 focus-visible:ring-1 focus-visible:ring-muted-foreground/10 disabled:bg-section disabled:opacity-100 dark:bg-card dark:enabled:hover:bg-background dark:disabled:bg-section motion-reduce:transition-none" />
             </label>
             <label className="space-y-1 text-sm">
               <span>До</span>
-              <Input name="maxPrice" type="number" min={values.minPrice ?? 0} step="any" defaultValue={values.maxPrice ?? ""} placeholder={priceRange?.max.toString()} className="motion-reduce:transition-none" />
+              <Input name="maxPrice" type="number" min={values.minPrice ?? 0} step="any" defaultValue={values.maxPrice ?? ""} placeholder={priceRange?.max.toString()} className="border-border bg-card text-heading enabled:hover:border-muted-foreground/50 enabled:hover:bg-background focus-visible:border-muted-foreground/50 focus-visible:ring-1 focus-visible:ring-muted-foreground/10 disabled:bg-section disabled:opacity-100 dark:bg-card dark:enabled:hover:bg-background dark:disabled:bg-section motion-reduce:transition-none" />
             </label>
           </div>
         </fieldset>
@@ -28,7 +28,7 @@ export default function CatalogFilters({ slug, values, options, priceRange }: Ca
           <legend className="mb-3 font-semibold text-heading">Тип оборудования</legend>
           {options.map(({ value, count }) => (
             <label key={value} className="flex cursor-pointer items-start gap-2 text-sm">
-              <Checkbox name="equipment" value={value} defaultChecked={values.equipment.includes(value)} className="mt-0.5 motion-reduce:transition-none" />
+              <Checkbox name="equipment" value={value} defaultChecked={values.equipment.includes(value)} className="mt-0.5 border-border bg-card hover:border-muted-foreground hover:bg-background focus-visible:border-muted-foreground focus-visible:ring-muted-foreground/20 data-checked:border-secondary data-checked:bg-secondary data-checked:text-white data-checked:hover:bg-heading dark:bg-card dark:hover:bg-background dark:data-checked:bg-secondary dark:data-checked:hover:bg-heading motion-reduce:transition-none" />
               <span className="min-w-0 flex-1 break-words">{value}</span>
               <span className="text-muted-foreground">{count}</span>
             </label>

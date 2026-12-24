@@ -25,6 +25,15 @@ export type CatalogProduct = {
   documents: { name: string; url: string }[];
 };
 
+export type CatalogProductPageProps = {
+  params: Promise<{ slug: string }>;
+};
+
+export type CatalogProductImageProps = {
+  src?: string;
+  alt: string;
+};
+
 export type ProductCardProps = {
   product: Pick<CatalogProduct, "displayName" | "images" | "articles" | "price">;
   href?: string;
@@ -36,6 +45,13 @@ export type CategoryProductsProps = {
 };
 
 export type CatalogSearchParams = Record<string, string | string[] | undefined>;
+
+export type CategoryPaginationProps = {
+  slug: string;
+  page: number;
+  pageCount: number;
+  query: CatalogSearchParams;
+};
 
 export type CatalogFilterValues = {
   minPrice: number | null;
